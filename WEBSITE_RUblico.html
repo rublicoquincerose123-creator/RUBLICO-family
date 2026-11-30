@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who's Inside the House? - Rublico's Family Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f49797;
+      font-family: 'DM Serif Display', serif;
+      color: #4a0e0e;
+      display: flex;
+      justify-content: center;
+    }
+
+    .website-container {
+      width: 100%;
+      max-width: 950px;
+      background-color: #f69c9c;
+      border: 4px solid #5c1919;
+      margin: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* HEADER / BANNER */
+    .banner {
+      position: relative;
+      height: 215px;
+      background-image: linear-gradient(rgba(246, 156, 156, 0.55), rgba(246, 156, 156, 0.75)),
+                        url('134550390_3650151748411269_2747082369382998291_n.jpe');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 4px solid #5c1919;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 25px 35px;
+    }
+
+    .banner h1 {
+      font-family: 'Magneto', cursive, sans-serif;
+      font-size: 2.7rem;
+      color: #4a0e0e;
+      text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.75);
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #4a0e0e;
+      background-color: rgba(255, 255, 255, 0.65);
+      padding: 4px 10px;
+      width: fit-content;
+      border-radius: 4px;
+    }
+
+    /* FAMILY GRID ROWS */
+    .family-row {
+      display: flex;
+      position: relative;
+      height: 350px;
+      border-bottom: 4px solid #5c1919;
+      background-color: #ffe8e8;
+      overflow: hidden;
+    }
+
+    .member-card {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffe8e8;
+    }
+
+    .member-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    /* Framing per member */
+    .quince-card img {
+      object-position: 35% 32%;
+    }
+
+    .roselyn-card img {
+      object-fit: contain;
+      object-position: 55% 40%;
+      transform: scale(1.18);
+    }
+
+    .erna-card img {
+      object-position: 35% 25%;
+    }
+
+    .randy-card img {
+      object-position: 65% 30%;
+    }
+
+    .member-name {
+      position: absolute;
+      bottom: 12px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.85rem;
+      color: #5c1919;
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 2px 14px;
+      border: 2px solid #5c1919;
+      z-index: 3;
+    }
+
+    /* Row 1 Slant (\) */
+    .quince-card {
+      width: 58%;
+      clip-path: polygon(0 0, 72% 0, 100% 100%, 0% 100%);
+      z-index: 1;
+    }
+    .quince-card .member-name { left: 15px; }
+
+    .roselyn-card {
+      width: 58%;
+      margin-left: -16%;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 28% 100%);
+      z-index: 2;
+    }
+    .roselyn-card .member-name { left: 32%; }
+
+    /* Row 2 Slant (/) */
+    .erna-card {
+      width: 58%;
+      clip-path: polygon(0 0, 100% 0, 72% 100%, 0% 100%);
+      z-index: 1;
+    }
+    .erna-card .member-name { left: 15px; }
+
+    .randy-card {
+      width: 58%;
+      margin-left: -16%;
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 2;
+    }
+    .randy-card .member-name { left: 31%; }
+
+    .slant-line-1 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ACTION BARS */
+    .action-row {
+      display: flex;
+      border-bottom: 4px solid #5c1919;
+      background-color: #ffffff;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px 15px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: #4a0e0e;
+      background-color: #fff;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .action-btn:first-child {
+      border-right: 4px solid #5c1919;
+    }
+
+    .action-btn:hover {
+      background-color: #5c1919;
+      color: #ffffff;
+    }
+
+    /* SPACER BAR */
+    .pink-spacer {
+      height: 30px;
+      background-color: #f69c9c;
+      border-bottom: 4px solid #5c1919;
+    }
+
+    /* BOTTOM SECTION */
+    .bottom-row {
+      display: flex;
+      border-bottom: 4px solid #5c1919;
+      min-height: 110px;
+    }
+
+    .pets-box {
+      flex: 1;
+      background-color: #c8f560;
+      border-right: 4px solid #5c1919;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: filter 0.2s;
+    }
+
+    .vacation-box {
+      flex: 1.1;
+      background-color: #f7c963;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: filter 0.2s;
+    }
+
+    .pets-box:hover,
+    .vacation-box:hover {
+      filter: brightness(0.94);
+    }
+
+    .bottom-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.7rem;
+      color: #4a0e0e;
+    }
+
+    .bottom-sub {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: #4a0e0e;
+      margin-top: 4px;
+    }
+
+    .vacation-box .bottom-sub {
+      align-self: flex-end;
+    }
+
+    .footer-bar {
+      height: 35px;
+      background-color: #f69c9c;
+    }
+
+    /* POPUP MODAL STYLES */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background-color: #fff8f8;
+      border: 4px solid #5c1919;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 25px 30px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #5c1919;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .modal-header {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: #5c1919;
+      border-bottom: 2px solid #5c1919;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    .modal-body p {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 25%;
+      border: 3px solid #5c1919;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 650px) {
+      .banner h1 { font-size: 2rem; }
+      .family-row { height: 240px; }
+      .member-name { font-size: 1.4rem; }
+      .bottom-row { flex-direction: column; }
+      .pets-box { border-right: none; border-bottom: 4px solid #5c1919; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="website-container">
+    <header class="banner">
+      <h1>WHO'S INSIDE THE HOUSE?</h1>
+      <p>Rublico's Family Website</p>
+    </header>
+
+    <!-- ROW 1: QUINCE & ROSELYN -->
+    <div class="family-row">
+      <div class="member-card quince-card">
+        <img src="b9a58773-e234-4ece-96fa-68479a1ce7d1.jpe" alt="Quince">
+        <div class="member-name">QUINCE</div>
+      </div>
+      <div class="member-card roselyn-card">
+        <img src="31ba575b-67d1-49e2-8ce2-5edacc0c94ad.jpe" alt="Roselyn">
+        <div class="member-name">ROSELYN</div>
+      </div>
+      <svg class="slant-line-1" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="41.7" y1="0" x2="58" y2="100" stroke="#5c1919" stroke-width="0.6" />
+      </svg>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn" onclick="openModal('quince')">Click to know more about Quince!</button>
+      <button class="action-btn" onclick="openModal('roselyn')">Click to know more about Roselyn!</button>
+    </div>
+
+    <!-- ROW 2: ERNA & RANDY -->
+    <div class="family-row">
+      <div class="member-card erna-card">
+        <img src="4da40962-9dcb-4092-90e1-e85278262b98.jpe" alt="Erna">
+        <div class="member-name">ERNA</div>
+      </div>
+      <div class="member-card randy-card">
+        <img src="49a78172-690e-4283-ae98-9dfa0384c128.jpe" alt="Randy">
+        <div class="member-name">RANDY</div>
+      </div>
+      <svg class="slant-line-1" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="58" y1="0" x2="41.7" y2="100" stroke="#5c1919" stroke-width="0.6" />
+      </svg>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn" onclick="openModal('erna')">Click to know more about Erna!</button>
+      <button class="action-btn" onclick="openModal('randy')">Click to know more about Randy!</button>
+    </div>
+
+    <div class="pink-spacer"></div>
+
+    <div class="bottom-row">
+      <div class="pets-box" onclick="openModal('pets')">
+        <span class="bottom-title">Pets!</span>
+        <span class="bottom-sub">Click to know more about them</span>
+      </div>
+      <div class="vacation-box" onclick="openModal('vacations')">
+        <span class="bottom-title">Vacation Pics</span>
+        <span class="bottom-sub">CLICK TO SEE!</span>
+      </div>
+    </div>
+
+    <div class="footer-bar"></div>
+  </div>
+
+  <!-- MODAL POPUP -->
+  <div id="infoModal" class="modal" onclick="closeOnOutsideClick(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h2 id="modalTitle" class="modal-header">Title</h2>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const familyData = {
+      quince: {
+        name: "Quince",
+        info: `
+          <p><strong>Position:</strong> Daughter of Roselyn</p>
+          <p><strong>Birthday:</strong> January 10, 2013</p>
+          <p><strong>Gender:</strong> Female</p>
+          <p><strong>Favorite Color:</strong> Red</p>
+          <p><strong>Favorite Band / Artist:</strong> Arctic Monkeys</p>
+          <p><strong>Favorite Food:</strong> Leche Flan</p>
+        `
+      },
+      roselyn: {
+        name: "Roselyn",
+        info: `
+          <p><strong>Position:</strong> Mother of Quince</p>
+          <p><strong>Birthday:</strong> July 23, 1977</p>
+          <p><strong>Gender:</strong> Female</p>
+          <p><strong>Favorite Color:</strong> Light Blue and Yellow</p>
+          <p><strong>Favorite Artist:</strong> Don Moen</p>
+          <p><strong>Favorite Food:</strong> Ice Cream</p>
+        `
+      },
+      erna: {
+        name: "Erna",
+        info: `
+          <p><strong>Position:</strong> Aunt of Quince</p>
+          <p><strong>Birthday:</strong> March 24, 1979</p>
+          <p><strong>Gender:</strong> Female</p>
+          <p><strong>Favorite Color:</strong> Light Brown</p>
+          <p><strong>Favorite Band:</strong> Eraserheads</p>
+          <p><strong>Favorite Food:</strong> Sinigang</p>
+        `
+      },
+      randy: {
+        name: "Randy",
+        info: `
+          <p><strong>Position:</strong> Uncle of Quince, Big Brother of Roselyn</p>
+          <p><strong>Birthday:</strong> September 12, 1975</p>
+          <p><strong>Gender:</strong> Male</p>
+          <p><strong>Favorite Color:</strong> Blue</p>
+          <p><strong>Favorite Band:</strong> Parokya ni Edgar</p>
+          <p><strong>Favorite Food:</strong> Adobo</p>
+        `
+      },
+      pets: {
+        name: "Our Family Pets",
+        info: `
+          <p><strong>Pet 1:</strong> Tegra - Askal - 1st dog lost in our hometown, not found</p>
+          <p><strong>Pet 2:</strong> Spike - Askal - 2nd dog, already passed away</p>
+          <p><strong>Pet 3:</strong> BokBok - Askal - 3rd dog</p>
+          <p><strong>Pet 4:</strong> Tanggol - Askal - 4th dog, name from Batang Quiapo</p>
+          <p><strong>Pet 5:</strong> Kernel - Askal - 5th dog, name from Batang Quiapo</p>
+          <p><strong>Pet 6:</strong> Tegra - Askal - 6th dog, the newest, still a puppy</p>
+        `
+      },
+      vacations: {
+        name: "Vacation Pics",
+        info: `
+          <div class="gallery-grid">
+            <img src="ae31f49d-823d-4e0a-912c-b15d3cab59fa.jpe" alt="Vacation 1">
+            <img src="ad3c4df1-5254-413d-a61e-6704e70f531a.jpe" alt="Vacation 2">
+            <img src="39a27930-e773-4a08-98ca-590e2af108e0.jpe" alt="Vacation 3">
+            <img src="53ba9728-3e99-4c25-92ed-e1fa8872c1c8.jpe" alt="Vacation 4">
+            <img src="8a627bf4-9114-4283-a3e2-2fddc37435bd.jpe" alt="Vacation 5">
+            <img src="355e236c-ee29-4d6f-b04d-63bee564e5aa.jpe" alt="Vacation 6">
+            <img src="28d1e104-33f0-49b9-8ca7-035d7ba11e39.jpe" alt="Vacation 7">
+          </div>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = familyData[key];
+      document.getElementById('modalTitle').innerText = data.name;
+      document.getElementById('modalBody').innerHTML = data.info;
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+
+    function closeOnOutsideClick(event) {
+      if (event.target.id === 'infoModal') {
+        closeModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
